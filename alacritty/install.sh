@@ -3,4 +3,4 @@ if [ -d ~/.config/alacritty/ ]; then
 else
     mkdir ~/.config/alacritty
 fi
-cp alacritty.yml ~/.config/alacritty/alacritty.yml
+cp alacritty.toml ~/.config/alacritty/alacritty.toml
