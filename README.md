@@ -46,8 +46,10 @@ Guia de comfiguracion de la mayoria de mis aplicaciones y programas que uso a di
 
 ## Instalar remarkable Visor/Editor Guia en Markdown
 
-Para visualizar mejor esta guia es necesario tener un visor Markdown, Remarkable es una excelente opción vea la correspondiente
-guia de instalación.
+Para visualizar mejor esta guia es necesario tener un visor Markdown: 
+
+- Remarkable (problemas en ubuntu 22.04) 
+- ReText 
 
 ## Instalar XFCE
 	

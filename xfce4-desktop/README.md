@@ -15,9 +15,12 @@ Por defecto XFCE4 trae un menu no tan amigable basando en open-box, es ligero pe
 
 ## Instalar ocs-url gestor de themes.
 
-Descargar el paquete .deb e instalar.
+Descargar el paquete .deb desde https://www.opendesktop.org/p/1136805/
 
-https://www.opendesktop.org/p/1136805/
+Instalar
+
+    sudo apt install libqt5svg5 qml-module-qtquick-controls
+    sudo dpkg -i ocs-url*.deb
 
 ## Instalar Theme Adwatia
 
