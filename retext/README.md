@@ -8,7 +8,7 @@
 
 Copiar la configuracion en:
 
-    ~/.config/ReText project/ReText.conf
+    cp ReText.conf ~/.config/ReText\ project/ReText.conf
 
 ## Mas Themes
 

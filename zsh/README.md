@@ -36,3 +36,12 @@ install ultimo
     $ cp -f ~/.my_aliases ~/Workspace/Config/zsh/.my_aliases
     $ cp -f ~/.bashrc ~/Workspace/Config/zsh/.bashrc
     
+## Instalar blokkzh Theme
+
+Ejecutar y reiniciar la terminal:
+
+    curl -O https://raw.githubusercontent.com/KorvinSilver/blokkzh/master/blokkzh-downloader.zsh && zsh blokkzh-downloader.zsh $ZSH_CUSTOM && rm blokkzh-downloader.zsh
+
+Alternativamente se pueden instalar otros themes desde:
+
+- https://github.com/ohmyzsh/ohmyzsh/wiki/External-themes
