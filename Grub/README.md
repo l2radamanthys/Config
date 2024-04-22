@@ -8,6 +8,6 @@ Descargar
 
 Instalar
 
-    sudo bash bash /tmp/install.sh
+    sudo bash /tmp/install.sh
 
 ![](fallout-pipboy.gif)
