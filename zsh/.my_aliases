@@ -9,6 +9,7 @@ alias ,lc="ls|wc -l"
 alias ,d='df -h'
 alias ,p='pwd'
 alias ,ts='tree -L 1'
+alias ,version='lsb_release -a'
 
 alias ,touchpad-disable='xinput disable 16' # 16 es el id correspondiente al touchpad en pc
 alias ,touchpad-enable='xinput enable 16'
@@ -49,21 +50,21 @@ alias ,pexec='chmod 775' #asignar permiso de ejecucion
 alias ,disk="df -Th"
 
 # Paquetes
-#alias instalar="sudo dpkg -i" #comandos varios para dpkg
+alias instalar="sudo dpkg -i" #comandos varios para dpkg
 #alias desinstalar="sudo dpkg -r"
 alias ,pkgstatus="dpkg -C"
 alias ,descargar='apt-get -d install'
 alias ,sources-list='vim gedit /etc/apt/sources.list' #editar lista repositorios
-# alias pkglist='sudo gedit /etc/apt/sources.list'
+alias pkglist='sudo nvim /etc/apt/sources.list'
 
 # Alias Python
-alias py='python' #version de python por defecto
-alias py2='python2' #lanza python 2.x
+alias python='python3'
+alias py='python3' #version de python por defecto
 alias py3='python3'
+alias py38='python3.8'
+alias py39='python3.9'
 alias ipy='ipython'  #ipython interactive
-alias ipy2='ipython2'  #ipython interactive
 alias ipy3='ipython3'  #ipython interactive
-#alias pydb='winpydb' #debuguer de python
 alias ,note='jupyter notebook --no-browser'
 alias ,note-browser='jupyter notebook'
 alias ,notebook='jupyter notebook --no-browser'
@@ -75,6 +76,11 @@ alias ,venv='source venv/bin/activate'
 alias ,env-stop='deactivate'
 alias ,env-rm='rm -fr env'
 alias ,borrar-cache-pip='rm -fr ~/.cache/pip'
+
+# Alias Make
+alias ,ejecutar='make ejecutar'
+alias ,notebook='make lab'
+alias ,m='make'
 
 # Alias EmberJs
 alias ,emb='ember'
@@ -97,8 +103,12 @@ alias ,ng-gs='ng generate service'
 # cambiar version de node activa
 alias ,node8='nvm use v8'
 alias ,node10='nvm use v10'
+alias ,n12='nvm use v12'
 alias ,node12='nvm use v12'
+alias ,n14='nvm use v14'
 alias ,node14='nvm use v14'
+alias ,n18='nvm use v18'
+alias ,node18='nvm use v18'
 alias ,node='nvm use'
 
 #Vue
@@ -256,6 +266,7 @@ alias ,dok-stop='docker stop'
 alias ,dok-cont='docker container'
 alias ,dok-build='docker build'
 alias ,dok-run='docker run -d'
+alias maildev='docker run -p 1080:1080 -p 1025:1025 maildev/maildev'
 
 # Varios
 alias reiniciar='sudo reboot -r now'

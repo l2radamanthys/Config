@@ -1,13 +1,13 @@
 [Configuration]
 BackgroundDarkness=0,900000
-FontName=MesloLGM Nerd Font Mono 11
+FontName=Meslo LG S for Powerline 10
 MiscAlwaysShowTabs=FALSE
 MiscBell=FALSE
 MiscBellUrgent=FALSE
 MiscBordersDefault=TRUE
 MiscCursorBlinks=TRUE
 MiscCursorShape=TERMINAL_CURSOR_SHAPE_IBEAM
-MiscDefaultGeometry=80x24
+MiscDefaultGeometry=100x24
 MiscInheritGeometry=FALSE
 MiscMenubarDefault=TRUE
 MiscMouseAutohide=FALSE
@@ -34,4 +34,7 @@ ColorCursorUseDefault=FALSE
 ColorCursorForeground=#00008080ffff
 BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
 TabActivityColor=#4e4e9a9a0606
+MiscSearchDialogOpacity=100
+MiscShowUnsafePasteDialog=TRUE
+ScrollingLines=10000
 
