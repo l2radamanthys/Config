@@ -72,7 +72,7 @@ Instalar
 - brave
 - alacrity
 
-## No Candidates instalation 
+## No Candidates instalation
 
 - leafpad
 - ttf-aenigma

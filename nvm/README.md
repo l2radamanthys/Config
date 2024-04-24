@@ -29,10 +29,11 @@
 ## Crear alias de las versiones
 
 	nvm alias v8 v8.16.2
-	nvm alias default v8.16.2
 	nvm alias v10 v10.17.0
 	nvm alias v12 v12.18.0
-	nvm alias v14 v14.18.1
+	nvm alias v14 
+
+    nvm alias default v14.18.1
 	
 > el alias **default** es la version que se cargara por defecto
 	

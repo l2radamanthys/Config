@@ -4,7 +4,7 @@
 
 
 ## Agregar soporte nvidia
-    
+
     sudo apt-get install nvidia-utils-525
 
 

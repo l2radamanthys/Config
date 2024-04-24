@@ -9,10 +9,9 @@ Instalar terminal
 
 Instalar themes
 
-    git clone git@github.com:tinted-theming/base16-xfce4-terminal.git
-    mkdir -p ~/.local/share/xfce4/terminal
-    cp -r base16-xfce-terminal/colorschemes ~/.local/share/xfce4/terminal
+    cp -r ./terminal/colorschemes ~/.local/share/xfce4/terminal
 
 Copiar configuración
 
-	cp -r ./terminal ~/.config/xfce4/
+	cp -r ./terminal ~/.config/xfce4/terminalrc
+    cp -r ./terminal ~/.config/xfce4/accels.scm

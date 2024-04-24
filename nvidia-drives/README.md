@@ -6,14 +6,14 @@
 
 ## Agregar ppa
 
-  
+
     sudo add-apt-repository ppa:graphics-drivers/ppa -y
 
 ## Checkear drivers disponibles
 
     ubuntu-drivers devices
 
-## Instalar 
+## Instalar
 
     sudo apt-get install nvidia-driver-535 nvidia-utils-535
 

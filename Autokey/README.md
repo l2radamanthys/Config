@@ -6,4 +6,9 @@ Configurar
 
     Ctrl + ,  para <
     Ctrl + .  para >
- 
+
+Seleccionar Add Pharser y agregar
+ - gt
+ - lt
+
+

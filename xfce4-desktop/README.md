@@ -47,3 +47,23 @@ Reiniciar el escritorio con el comando
 	xfce4-panel -r && xfwm4 --replace
 
 
+## MacOs Theme
+
+https://www.pling.com/p/1210386/
+
+## Vimix Beryl Theme Icon
+
+https://www.pling.com/p/1273372/
+
+## Instalar SF Fonts
+
+Descargar desde: https://github.com/sahibjotsaggu/San-Francisco-Pro-Fonts
+
+### Instalar
+
+$ unzip -p ~/Downloads/San-Francisco-Pro-Fonts-master.zip > ~/Downloads/sf-fonts
+$ cp -r ~/Downloads/sf-fonts/San-Francisco-Pro-Fonts-master ./fonts
+
+
+
+
