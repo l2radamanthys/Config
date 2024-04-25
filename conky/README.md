@@ -1,4 +1,14 @@
-# Instalar conky
+# Conky
+
+## Agregar repositorio
+
+    sudo add-apt-repository ppa:tomtomtom/conky-manager
+
+Instalar conky-manager
+
+    sudo apt install conky-manager2
+
+## Instalar conky
 
 	sudo apt-get install conky-all lm-sensors
 

@@ -1,3 +1,13 @@
-Host *  
+Host bitbucket_enjambre
+  HostName bitbucket.org
+  User git
+  IdentityFile ~/.ssh/rq_enjambre
+  IdentitiesOnly yes
+
+Host tablero.duckdns.org
+  HostName tablero.duckdns.org
+  User webapp
+
+Host *
   ForwardAgent yes
 AddKeysToAgent yes
