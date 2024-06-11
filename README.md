@@ -71,6 +71,7 @@ Instalar
 - xfce-terminal
 - brave
 - alacrity
+- ffmpeg4
 
 ## No Candidates instalation
 
