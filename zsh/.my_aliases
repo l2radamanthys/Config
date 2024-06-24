@@ -25,6 +25,7 @@ alias ,restore-vimrc='cp ~/Workspace/Config/Vim/.vimrc ~/.vimrc'
 alias ,info='cat ~/.my_aliases | grep'
 alias ,ealacritty='nvim ~/.config/alacritty/alacritty.yml'
 alias ,i='cat ~/.my_aliases | grep'
+alias ,port-list='sudo lsof -i -P -n | grep LISTEN'
 
 # Alias de debian
 # alias ,actualizar-u='sudo apt-get update ; unstable upgrade; sudo aptitude dist-upgrade -y ; sudo apt-get clean'
