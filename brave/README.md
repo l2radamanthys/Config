@@ -1,11 +1,18 @@
-# Instalacion de Brave
+# Brave Browser
 
-	sudo apt install curl
+Instalación oficial de **Brave Browser** en Ubuntu 24.04 LTS (navegador principal configurado en XFCE).
 
-	sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+## Instalación
 
-	echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main"|sudo tee /etc/apt/sources.list.d/brave-browser-release.list
+```bash
+sudo apt install curl
 
-	sudo apt update
+sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg \
+  https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
 
-	sudo apt install brave-browser
+echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" | \
+  sudo tee /etc/apt/sources.list.d/brave-browser-release.list > /dev/null
+
+sudo apt update
+sudo apt install brave-browser
+```

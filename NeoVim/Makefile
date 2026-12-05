@@ -8,12 +8,14 @@ comandos:
 	@echo ""	
 
 status:
-	@nvim +checkhealt
+	@nvim +checkhealth
 
 install:
 	@mkdir -p ~/.config/nvim
 #	@mv ~/.config/nvim/init.vim ~/.config/nvim/init.bak
 	@cp init.vim ~/.config/nvim/init.vim
+	@cp -r autoload ~/.config/nvim
+	@cp -r colors ~/.config/nvim
 	@cp -r my_snippets ~/.config/nvim
 	@nvim +PlugInstall
 

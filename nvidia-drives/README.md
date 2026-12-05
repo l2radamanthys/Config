@@ -1,32 +1,52 @@
-# Instalar Drives Nvidia
+# Drivers NVIDIA y CUDA
 
-## Detectar Grafica
+Guía de instalación y verificación de controladores propietarios **NVIDIA** en Ubuntu 24.04 LTS.
 
-	lspci | grep VGA
+> **Hardware actual del equipo:** `NVIDIA GeForce RTX 4060 Laptop GPU` — driver activo serie `595` (`595.112.07`).
 
-## Agregar ppa
+## 1. Detectar la tarjeta gráfica
 
+```bash
+lspci | grep -iE 'vga|3d|nvidia'
+```
 
-    sudo add-apt-repository ppa:graphics-drivers/ppa -y
+## 2. Agregar el PPA oficial de Graphics Drivers
 
-## Checkear drivers disponibles
+```bash
+sudo add-apt-repository ppa:graphics-drivers/ppa -y
+sudo apt update
+```
 
-    ubuntu-drivers devices
+## 3. Listar drivers recomendados e instalar
 
-## Instalar
+```bash
+ubuntu-drivers devices
+```
 
-    sudo apt-get install nvidia-driver-535 nvidia-utils-535
+Instalar automáticamente la versión recomendada o especificar la rama deseada:
 
+```bash
+# Instalación recomendada automática
+sudo ubuntu-drivers install
 
-## Soporte Cuda
+# O versión específica (ajustar el número de rama según `ubuntu-drivers devices`)
+sudo apt install nvidia-driver-595-open nvidia-utils-595
+```
 
-    sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/3bf863cc.pub
+Reiniciar el sistema y verificar con:
 
-o
+```bash
+nvidia-smi
+```
 
-    wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.0-1_all.deb
-    sudo dpkg -i cuda-keyring_1.0-1_all.deb
+## 4. Soporte CUDA (Ubuntu 24.04)
 
-## Instalar 
+Instalar el keyring oficial de NVIDIA CUDA (sin `apt-key`):
 
-    sudo apt install nvidia-driver-535-open nvidia-utils-535 cuda
+```bash
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+rm -f cuda-keyring_1.1-1_all.deb
+sudo apt update
+sudo apt install cuda-toolkit
+```

@@ -1,9 +1,13 @@
-# Add to sources
+# Insomnia
 
-    echo "deb [trusted=yes arch=amd64] https://download.konghq.com/insomnia-ubuntu/ default all" \
-    | sudo tee -a /etc/apt/sources.list.d/insomnia.list
+Instalación del cliente REST/GraphQL **Insomnia** en Ubuntu.
 
-# Refresh repository sources and install Insomnia
+## Instalación vía APT (Kong)
 
-    sudo apt-get update
-    sudo apt-get install insomnia
+```bash
+curl -1sLf 'https://packages.konghq.com/public/insomnia/setup.deb.sh' | sudo -E distro=ubuntu codename=focal bash
+sudo apt update
+sudo apt install insomnia
+```
+
+> Alternativamente se puede descargar el paquete `.deb` oficial desde <https://insomnia.rest/download>.

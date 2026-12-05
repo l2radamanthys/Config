@@ -90,8 +90,7 @@ set nowrap                                  " desactiva el cortado de linea
 " highlight ColorColumn guibg=Gray8           " color de la columna 80
 set cursorline
 set number                                  " mostrar numero de linea
-" set guifont=Menlo\ 12                       " configurar fuente del editor
-set guifont=Meslo\ Nerd\ Font\ 12
+set guifont=Hack\ 12                         " configurar fuente del editor
 set helplang=es                             " lenguaje de la Ayuda
 
 " colorscheme rDark.1.1                       " Tema de colores

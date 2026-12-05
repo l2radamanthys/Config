@@ -1,0 +1,16 @@
+dbaeumer.vscode-eslint
+dsznajder.es7-react-js-snippets
+editorconfig.editorconfig
+esbenp.prettier-vscode
+golang.go
+llvm-vs-code-extensions.vscode-clangd
+meta.pyrefly
+mhutchie.git-graph
+ms-ceintl.vscode-language-pack-es
+ms-python.debugpy
+ms-python.python
+ms-python.vscode-python-envs
+oderwat.indent-rainbow
+pkief.material-icon-theme
+shopify.ruby-lsp
+syler.sass-indented

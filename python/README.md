@@ -1,58 +1,62 @@
-# Agregar version de Python
+# Python y Entornos Modernos (`uv`, `venv`, `deadsnakes`)
 
-## Agregar el repositorio e instalar
+Guía para gestionar versiones de Python y entornos virtuales en Ubuntu 24.04 LTS (que incluye **Python 3.12** de serie).
 
-    sudo add-apt-repository ppa:deadsnakes/ppa
-    sudo apt update
-    sudo apt install python3.8 python3.9
+## 1. Herramienta recomendada actual: `uv`
 
-## Instalar python desde fuentes
+El equipo cuenta con [uv](https://docs.astral.sh/uv/) instalado en `~/.local/bin/uv` para gestionar versiones de Python, entornos virtuales y dependencias de forma ultrarrápida:
 
-### Pre requisitos, paquetes necesarios antes de comenzar
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-    sudo apt-get install build-essential checkinstall
-    sudo apt-get install libreadline-dev libncursesw5-dev libssl-dev \
-        libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
+Comandos habituales:
 
-    sudo apt-get install liblzma-dev lzma
+```bash
+# Instalar una versión específica de Python
+uv python install 3.12 3.13
 
-Si no puedes instalar **libreadline-gplv2-dev** podes descargarlo desde [https://packages.ubuntu.com/focal/libreadline-gplv2-dev](este enlace) e instalar usando **dpkg -i** o reemplazar con libreadline-dev
+# Crear un entorno virtual y activar
+uv venv
+source .venv/bin/activate
 
-### Descargar la version Python requerida
+# Instalar dependencias / herramientas CLI aisladas
+uv pip install -r requirements.txt
+uv tool install ruff
+```
 
-    cd /opt
-    sudo wget https://www.python.org/ftp/python/3.9.8/Python-3.9.8.tgz
+## 2. Paquetes base de Ubuntu (`python3`, `venv`, `pip`)
 
-Puede ver todas las versiones disponibles desde: [https://www.python.org/downloads/](https://www.python.org/downloads/) otras versiones sugeridas para
-instalar:
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv python3-dev build-essential
+```
 
-- 3.8.12 [https://www.python.org/ftp/python/3.8.12/Python-3.8.12.tgz](https://www.python.org/ftp/python/3.8.12/Python-3.8.12.tgz)
-- 3.6.15 [https://www.python.org/ftp/python/3.6.15/Python-3.6.15.tgz](https://www.python.org/ftp/python/3.6.15/Python-3.6.15.tgz)
+## 3. Instalar versiones adicionales vía PPA `deadsnakes`
 
-### Descomprimir el archivo 
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11 python3.11-venv python3.11-dev
+```
 
-    sudo tar xzf Python-3.9.8.tgz
+## 4. Compilar Python desde fuentes (referencia)
 
-### Configurar e instalar
+Dependencias de compilación en Ubuntu 24.04:
 
-    cd Python-3.9.8
-    sudo ./configure --enable-optimizations
-    sudo make altinstall
+```bash
+sudo apt install build-essential libssl-dev zlib1g-dev \
+  libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev \
+  xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+```
 
-### Validar
+Descargar la versión requerida desde <https://www.python.org/downloads/> y compilar con `altinstall` para no sobrescribir el Python del sistema:
 
-Escribir en la shell
-
-    python3.9
-
-Deberia aparecer la version que seleccionamos.
-
-
-## Agregar pip
-
-    sudo apt-get install python3-pip
-
-## Instalar paquetes base
-
-    python3.9 -m pip install pipenv virtualenv
-
+```bash
+cd /opt
+sudo wget https://www.python.org/ftp/python/3.12.8/Python-3.12.8.tgz
+sudo tar xzf Python-3.12.8.tgz
+cd Python-3.12.8
+sudo ./configure --enable-optimizations
+sudo make -j"$(nproc)" altinstall
+```

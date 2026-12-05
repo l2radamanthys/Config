@@ -1,43 +1,36 @@
-# Install Mongodb
+# MongoDB
 
-## GNU/Linux Ubuntu 
+Guía de instalación de **MongoDB Community Edition** en Ubuntu 24.04 LTS (Noble Numbat).
 
-Agregar firmas
+## 1. Importar clave pública y agregar repositorio (MongoDB 8.0)
 
-```
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 9DA31620334BD75D9DCB49F368818C72E52529D4
-```
+```bash
+sudo apt install gnupg curl
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
+  sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
 
-Agregar repositorio
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | \
+  sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list > /dev/null
 
-```
-echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.0.list
-```
-
-Actualizar listado de paquetes e instalar
-
-```
-sudo apt-get update
-sudo apt-get install -y mongodb-org
+sudo apt update
 ```
 
-### Iniciar Servicio 
-```
-sudo service mongod start
-```
+## 2. Instalar MongoDB
 
-### Configuración del servicio
-```
-/etc/mongod.conf
-``` 
-
-### Host
-```
-mongo --host 127.0.0.1:27017
+```bash
+sudo apt install -y mongodb-org
 ```
 
+## 3. Gestionar el servicio
 
+```bash
+sudo systemctl enable --now mongod
+sudo systemctl status mongod
+```
 
+- **Archivo de configuración**: `/etc/mongod.conf`
+- **Conexión local**:
 
-
-
+```bash
+mongosh --host 127.0.0.1:27017
+```

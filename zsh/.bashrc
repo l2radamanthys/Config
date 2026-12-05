@@ -1,3 +1,5 @@
+export PATH="$HOME/.npm-global/bin:$PATH"
+export PATH="/usr/bin:$PATH"
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
@@ -120,5 +122,13 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# Android studio
+export PATH=$PATH:~/Android/android-studio/bin
 
+
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+rm -fr ~/.cache/sessions/*
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ricardo/.local/bin:$PATH"

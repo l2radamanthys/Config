@@ -1,69 +1,95 @@
 # XFCE4 Desktop
 
-## Instalación
+Configuración completa del entorno de escritorio **XFCE4** en Ubuntu 24.04 LTS, incluyendo apariencia, gestor de ventanas, atajos de teclado, panel, notificaciones, energía y acciones personalizadas de Thunar.
 
-	sudo apt-get update
-	sudo apt-get install xfce4
+## Configuración actual del equipo
 
-## Cambia boton de menu  Wisker
+- **Tema GTK**: `Yaru-blue`
+- **Tema de íconos**: `Vimix-Beryl`
+- **Fuente de interfaz**: `SF Pro Text 10`
+- **Fuente monoespaciada**: `MesloLGSDZ Nerd Font Propo 10`
+- **Navegador por defecto**: `brave-browser`
+- **Disposición de botones de ventana**: `:minimize,maximize,close`
 
-Por defecto XFCE4 trae un menu no tan amigable basando en open-box, es ligero pero si no es nada bonito por lo que instalaremos algo mas amigable
+## Archivos incluidos
 
-	sudo add-apt-repository ppa:gottcode/gcppa
-	sudo apt-get update
-	sudo apt-get install xfce4-whiskermenu-plugin
+| Ruta | Destino en el sistema | Descripción |
+| :--- | :--- | :--- |
+| `xfconf/xsettings.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Tema GTK, íconos, fuentes y renderizado Xft. |
+| `xfconf/xfwm4.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Gestor de ventanas (`xfwm4`), compositor y comportamiento. |
+| `xfconf/xfce4-keyboard-shortcuts.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Atajos de teclado personalizados de comandos y ventanas. |
+| `xfconf/xfce4-panel.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Configuración de paneles y complementos. |
+| `xfconf/xfce4-power-manager.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Gestión de energía y batería. |
+| `xfconf/xfce4-notifyd.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Estilo y posición de notificaciones. |
+| `xfconf/keyboards.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Configuración del teclado. |
+| `xfconf/thunar.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/` | Preferencias del gestor de archivos Thunar. |
+| `helpers.rc` | `~/.config/xfce4/helpers.rc` | Aplicaciones preferidas (navegador, terminal). |
+| `Thunar/uca.xml` | `~/.config/Thunar/uca.xml` | Acciones personalizadas del menú contextual de Thunar. |
+| `.gtkrc-2.0` / `.gtkrc-xfce` | `~/` | Personalización GTK2 legacy. |
+| `MacOS theme/` y `notebook/` | — | Capturas de referencia y ajustes previos. |
 
-## Instalar ocs-url gestor de themes.
+## Instalación base de XFCE4
 
-Descargar el paquete .deb desde https://www.opendesktop.org/p/1136805/
+```bash
+sudo apt update
+sudo apt install xfce4 xfce4-goodies xfce4-whiskermenu-plugin
+```
 
-Instalar
+> Si se desea el PPA actualizado del menú Whisker:
+> ```bash
+> sudo add-apt-repository ppa:gottcode/gcppa
+> sudo apt update
+> sudo apt install xfce4-whiskermenu-plugin
+> ```
 
-    sudo apt install libqt5svg5 qml-module-qtquick-controls
-    sudo dpkg -i ocs-url*.deb
+## Temas, íconos y fuentes
 
-## Instalar Theme Adwatia
+### Íconos Vimix-Beryl
 
-Descargar de https://www.gnome-look.org/p/1293054/
+- Snap: `sudo snap install icon-theme-vimix` o descarga manual desde <https://www.pling.com/p/1273372/> (instalar en `~/.local/share/icons/` o `~/.icons/`).
 
-## Plano Variant Bordes ventana
+### Fuentes San Francisco Pro (SF Pro)
 
-Descargar de https://www.xfce-look.org/p/1174518/
+Descargar desde <https://github.com/sahibjotsaggu/San-Francisco-Pro-Fonts> y copiar los `.ttf`/`.otf` en `~/.local/share/fonts/`:
 
-Abrir Menu - Gestor de Ventanas, seleccionar Plano Dark.
+```bash
+mkdir -p ~/.local/share/fonts/sf-pro
+cp /ruta/descarga/San-Francisco-Pro-Fonts/*.otf ~/.local/share/fonts/sf-pro/
+fc-cache -fv
+```
 
-## Instalar Paquete de iconos Faenza
+### Temas adicionales de referencia
 
-   	sudo add-apt-repository ppa:tiheum/equinox
-   	sudo apt-get update
-   	sudo apt-get install faenza-icon-theme
+- **macOS Theme**: <https://www.pling.com/p/1210386/>
+- **Adwaita**: <https://www.gnome-look.org/p/1293054/>
+- **Plano Dark (bordes de ventana)**: <https://www.xfce-look.org/p/1174518/>
+- **ocs-url** (instalador de temas desde Pling/xfce-look): <https://www.opendesktop.org/p/1136805/>
 
-## Cargar configuracion escritorio
+## Restaurar o respaldar configuración
 
-Copiar los archivos `.gtkrc-2.0` y `.gtkrc-xfce` a la carpeta home `~/`
+### Restaurar
 
-Reiniciar el escritorio con el comando
+> **Recomendación:** Hazlo con XFCE detenido o reinicia sesión justo después para que `xfconfd` no sobrescriba los archivos XML.
 
-	xfce4-panel -r && xfwm4 --replace
+```bash
+mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml ~/.config/Thunar
+cp xfconf/*.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/
+cp helpers.rc ~/.config/xfce4/helpers.rc
+cp Thunar/uca.xml ~/.config/Thunar/uca.xml
+```
 
+Para recargar el panel y el gestor de ventanas:
 
-## MacOs Theme
+```bash
+xfce4-panel -r && xfwm4 --replace &
+```
 
-https://www.pling.com/p/1210386/
+### Respaldar cambios actuales del equipo
 
-## Vimix Beryl Theme Icon
-
-https://www.pling.com/p/1273372/
-
-## Instalar SF Fonts
-
-Descargar desde: https://github.com/sahibjotsaggu/San-Francisco-Pro-Fonts
-
-### Instalar
-
-$ unzip -p ~/Downloads/San-Francisco-Pro-Fonts-master.zip > ~/Downloads/sf-fonts
-$ cp -r ~/Downloads/sf-fonts/San-Francisco-Pro-Fonts-master ./fonts
-
-
-
-
+```bash
+for f in xsettings.xml xfwm4.xml xfce4-keyboard-shortcuts.xml xfce4-panel.xml xfce4-power-manager.xml xfce4-notifyd.xml keyboards.xml thunar.xml; do
+  cp ~/.config/xfce4/xfconf/xfce-perchannel-xml/$f xfconf/$f
+done
+cp ~/.config/xfce4/helpers.rc helpers.rc
+cp ~/.config/Thunar/uca.xml Thunar/uca.xml
+```

@@ -1,0 +1,88 @@
+-- vim: ts=4 sw=4 noet ai cindent syntax=lua
+conky.config = {
+    -- Ventana Transparente
+    own_window = true,
+    own_window_type = 'desktop',
+    own_window_transparent = true,
+    own_window_argb_visual = true,
+    own_window_argb_value = 0,
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    
+    -- Rendimiento
+    double_buffer = true,
+    update_interval = 1.0,
+    text_buffer_size = 2048,
+    no_buffers = true,
+    
+    -- Estética
+    use_xft = true,
+    font = 'DejaVu Sans:size=10', -- Fuente ligeramente más pequeña para el ancho
+    draw_shades = true,
+    default_color = 'EFFBFF',
+    color1 = 'ADC6D6',
+    color2 = '315D7B',
+    default_shade_color = 'black',
+    
+    -- Posición y Tamaño (Más angosto: 240px)
+    alignment = 'top_right',
+    gap_x = 15,
+    gap_y = 40,
+    minimum_width = 240,
+    maximum_width = 240,
+}
+
+conky.text = [[
+${font DejaVu Sans:size=12}${color1}X${color2}UBUNTU ${alignr}${font DejaVu Sans:size=8}${color}i9 Compact
+$hr
+${color grey}Kernel:$color ${alignr}${kernel}
+${color grey}Uptime:$color ${alignr}${uptime}
+
+${color2}CPU USAGE ${color1}${hr 1}
+${color grey}Total CPU: ${color}${cpu cpu0}% ${alignr}${freq_g}GHz
+${color1}${cpubar cpu0 10}
+
+${color2}SYSTEM  ${color1}${hr 1}
+${color grey}Tenperature: ${alignr}${color white}${exec sensors | grep 'Package id' | awk '{print $4}'}
+${color grey}Processes:$color $processes  ${alignr}${color grey}Running:$color $running_processes
+
+${alignc}${color grey}Cores Load (1-24):
+${font DejaVu Sans:size=9}${color}${offset 10}01-03 ${color1}${cpubar cpu1 6,55} ${cpubar cpu2 6,55} ${cpubar cpu3 6,55}
+${offset 10}04-06 ${color1}${cpubar cpu4 6,55} ${cpubar cpu5 6,55} ${cpubar cpu6 6,55}
+${offset 10}07-09 ${color1}${cpubar cpu7 6,55} ${cpubar cpu8 6,55} ${cpubar cpu9 6,55}
+${offset 10}10-12 ${color1}${cpubar cpu10 6,55} ${cpubar cpu11 6,55} ${cpubar cpu12 6,55}
+${offset 10}13-15 ${color1}${cpubar cpu13 6,55} ${cpubar cpu14 6,55} ${cpubar cpu15 6,55}
+${offset 10}16-18 ${color1}${cpubar cpu16 6,55} ${cpubar cpu17 6,55} ${cpubar cpu18 6,55}
+${offset 10}19-21 ${color1}${cpubar cpu19 6,55} ${cpubar cpu20 6,55} ${cpubar cpu21 6,55}
+${offset 10}22-24 ${color1}${cpubar cpu22 6,55} ${cpubar cpu23 6,55} ${cpubar cpu24 6,55}${font}
+
+${color2}MEMORY ${color1}${hr 1}
+${color grey}RAM: ${color}$mem/$memmax ${alignr}$memperc%
+${color1}${membar 8}
+
+${color2}GPU NVIDIA ${color1}${hr 1}
+${color #FCAF3E}${font DejaVu Sans:size=7}${execi 60 nvidia-smi --query-gpu=gpu_name --format=csv,noheader,nounits}${font}
+${color grey}Usage: ${color}${execi 5 nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits}% ${alignr}${color grey}Temp: ${color}${execi 5 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits}°C
+${color1}${execbar 8 nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits}
+${color grey}VRAM: ${color}${execi 5 nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits}MB / ${execi 60 nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits}MB
+${color1}${execbar 8 nvidia-smi --query-gpu=utilization.memory --format=csv,noheader,nounits}
+
+${color2}DISK ROOT ${color1}${hr 1}
+${color grey}Used: ${color}${fs_used /} ${alignr}${color grey}Size: ${color}${fs_size /}
+${color1}${fs_bar 8 /}
+
+${color2}DISK HOME ${color1}${hr 1}
+${color grey}Used: ${color}${fs_used /home} ${alignr}${color grey}Size: ${color}${fs_size /home}
+${color1}${fs_bar 8 /home}
+
+${color2}NETWORK UP ${color1}${hr 1}
+${color grey}Speed: ${color}${upspeed wlp0s20f3} ${alignr}${color grey}Total: ${color}${totalup wlp0s20f3}
+${color1}${upspeedgraph wlp0s20f3 30,240 ADC6D6 10354A}
+
+${color2}NETWORK DOWN ${color1}${hr 1}
+${color grey}Speed: ${color}${downspeed wlp0s20f3} ${alignr}${color grey}Total: ${color}${totaldown wlp0s20f3}
+${color1}${downspeedgraph wlp0s20f3 30,240 ADC6D6 10354A}
+
+${color2}BATTERY ${color1}${hr 1}
+${color grey}Level: ${color}${battery_percent BAT1}% ${alignr}${color grey}Status: ${color}${battery_short BAT1}
+${color1}${battery_bar 10 BAT1}
+]]

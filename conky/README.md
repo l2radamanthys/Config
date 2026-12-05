@@ -1,42 +1,66 @@
 # Conky
 
-## Agregar repositorio
+Monitor de sistema de escritorio transparente para XFCE4 con métricas de CPU, temperatura, memoria RAM, GPU NVIDIA, discos, red y batería.
 
-    sudo add-apt-repository ppa:tomtomtom/conky-manager
+## Perfiles incluidos
 
-Instalar conky-manager
+| Archivo | Equipo / Uso | Detalles principales |
+| :--- | :--- | :--- |
+| `conkyrc_predator` | **Equipo actual (Acer Predator i9 + RTX 4060)** | Diseño compacto (`240px`), ventana transparente ARGB, 24 hilos de CPU en grilla (`01-24`), temperatura CPU vía `lm-sensors`, uso/temperatura/VRAM de GPU vía `nvidia-smi`, discos `/` y `/home`, tráfico en `wlp0s20f3` y batería `BAT1`. |
+| `conkyrc_notebook` | Notebook anterior | Perfil histórico de notebook. |
+| `conkyrc_pc` | PC de escritorio | Perfil histórico para PC sin batería. |
 
-    sudo apt install conky-manager2
+## Instalación en Ubuntu 24.04
 
-## Instalar conky
+### 1. Instalar Conky y sensores
 
-	sudo apt-get install conky-all lm-sensors
+```bash
+sudo apt update
+sudo apt install conky-all lm-sensors
+```
 
+Detectar sensores de temperatura del hardware:
 
-## Agregar soporte nvidia
+```bash
+sudo sensors-detect
+```
 
-    sudo apt-get install nvidia-utils-525
+### 2. Soporte para GPU NVIDIA
 
+El perfil `conkyrc_predator` usa `nvidia-smi` (incluido con el paquete `nvidia-utils-*` del driver instalado, por ejemplo `nvidia-utils-595`).
 
-## Detectar sensores
+### 3. Conky Manager 2 (opcional)
 
-	sudo sensors-detect
+```bash
+sudo add-apt-repository ppa:ubuntuhandbook1/conkymanager2
+sudo apt update
+sudo apt install conky-manager2
+```
 
-## crear script de inicio
+## Restaurar o respaldar configuración
 
-	sudo vim /usr/bin/conky-start
+```bash
+# Instalar el perfil actual del equipo
+make install-predator
 
-### Agregar el siguiente contenido
+# O bien otros perfiles
+make install-notebook
+make install-pc
 
-	#!/bin/bash
-	sleep 10 && conky;
+# Respaldar cambios actuales de ~/.conkyrc al repositorio
+make backup
+```
 
-### Dar permiso de ejecucion
+## Inicio automático con XFCE
 
-	sudo chmod a+x /usr/bin/conky-start
+Crear el script de arranque retrasado `/usr/local/bin/conky-start` (para evitar solapamiento al cargar el compositor de XFCE):
 
-### Copiar el archivo correspondiente a la HOME y renombrar como `.conkyrc`
+```bash
+sudo tee /usr/local/bin/conky-start > /dev/null <<'EOF'
+#!/usr/bin/env bash
+sleep 10 && conky &
+EOF
+sudo chmod +x /usr/local/bin/conky-start
+```
 
-	cd Workspace/Config/conky
-    cp conkyrc_notebook ~/.conkyrc
-
+Luego añadir `/usr/local/bin/conky-start` en **Sesión e inicio → Autoarranque de aplicaciones** en XFCE.

@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="24"/>
+      <property name="size" type="uint" value="34"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="7"/>
+        <value type="int" value="1"/>
+        <value type="int" value="15"/>
+        <value type="int" value="16"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="9"/>
+        <value type="int" value="6"/>
+        <value type="int" value="8"/>
+        <value type="int" value="17"/>
+        <value type="int" value="10"/>
+        <value type="int" value="11"/>
+        <value type="int" value="12"/>
+        <value type="int" value="13"/>
+        <value type="int" value="14"/>
+      </property>
+      <property name="background-style" type="uint" value="0"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="1"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-2" type="string" value="tasklist">
+      <property name="grouping" type="bool" value="false"/>
+      <property name="sort-order" type="uint" value="1"/>
+      <property name="show-tooltips" type="bool" value="true"/>
+      <property name="show-labels" type="bool" value="true"/>
+      <property name="show-handle" type="bool" value="true"/>
+    </property>
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="pager">
+      <property name="rows" type="uint" value="2"/>
+      <property name="miniature-view" type="bool" value="false"/>
+      <property name="workspace-scrolling" type="bool" value="false"/>
+    </property>
+    <property name="plugin-5" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-8" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="show-notifications" type="bool" value="true"/>
+      <property name="known-players" type="string" value="audacious;Brave;firefox;firefox_firefox;org.gnome.Totem"/>
+    </property>
+    <property name="plugin-10" type="string" value="notification-plugin"/>
+    <property name="plugin-11" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-12" type="string" value="clock">
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="digital-date-format" type="string" value="%d/%m/%Y"/>
+      <property name="digital-time-font" type="string" value="Sans 12"/>
+      <property name="mode" type="uint" value="2"/>
+    </property>
+    <property name="plugin-13" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-14" type="string" value="actions"/>
+    <property name="plugin-7" type="string" value="whiskermenu">
+      <property name="recent" type="array">
+        <value type="string" value="synaptic.desktop"/>
+        <value type="string" value="dev.warp.Warp.desktop"/>
+        <value type="string" value="vstudio.desktop"/>
+        <value type="string" value="update-manager.desktop"/>
+        <value type="string" value="io.github.mightycreak.Diffuse.desktop"/>
+        <value type="string" value="org.gnome.Calculator.desktop"/>
+        <value type="string" value="antigravity-ide.desktop"/>
+        <value type="string" value="antigravity.desktop"/>
+        <value type="string" value="org.inkscape.Inkscape.desktop"/>
+        <value type="string" value="blueman-manager.desktop"/>
+      </property>
+      <property name="menu-width" type="int" value="409"/>
+      <property name="menu-height" type="int" value="498"/>
+    </property>
+    <property name="plugin-9" type="string" value="showdesktop"/>
+    <property name="plugin-1" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17377418963.desktop"/>
+        <value type="string" value="17964787161.desktop"/>
+        <value type="string" value="17722917271.desktop"/>
+        <value type="string" value="17722917442.desktop"/>
+      </property>
+      <property name="move-first" type="bool" value="true"/>
+    </property>
+    <property name="plugin-15" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17377419114.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-16" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17377365931.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-17" type="string" value="power-manager-plugin"/>
+    <property name="plugin-6" type="string" value="systray">
+      <property name="known-legacy-items" type="array">
+        <value type="string" value="system-config-printer"/>
+        <value type="string" value="miniaplicación gestor de la red"/>
+        <value type="string" value="xpad"/>
+        <value type="string" value="red"/>
+        <value type="string" value="panel ibus"/>
+      </property>
+      <property name="known-items" type="array">
+        <value type="string" value="dropbox-client-4769"/>
+        <value type="string" value="dropbox-client-4604"/>
+        <value type="string" value="dropbox-client-6912"/>
+        <value type="string" value="dropbox-client-4841"/>
+        <value type="string" value="dropbox-client-4889"/>
+        <value type="string" value="dropbox-client-4655"/>
+        <value type="string" value="dropbox-client-4726"/>
+        <value type="string" value="dropbox-client-5770"/>
+        <value type="string" value="dropbox-client-4903"/>
+        <value type="string" value="dropbox-client-4626"/>
+        <value type="string" value="dropbox-client-4664"/>
+        <value type="string" value="dropbox-client-4930"/>
+        <value type="string" value="dropbox-client-4832"/>
+        <value type="string" value="dropbox-client-4674"/>
+        <value type="string" value="dropbox-client-4905"/>
+        <value type="string" value="dropbox-client-4668"/>
+        <value type="string" value="dropbox-client-5452"/>
+        <value type="string" value="dropbox-client-6943"/>
+        <value type="string" value="dropbox-client-4810"/>
+        <value type="string" value="dropbox-client-7073"/>
+        <value type="string" value="dropbox-client-4839"/>
+        <value type="string" value="dropbox-client-4828"/>
+        <value type="string" value="dropbox-client-4927"/>
+        <value type="string" value="dropbox-client-4843"/>
+        <value type="string" value="dropbox-client-4921"/>
+        <value type="string" value="dropbox-client-4699"/>
+        <value type="string" value="dropbox-client-6542"/>
+        <value type="string" value="dropbox-client-5381"/>
+        <value type="string" value="dropbox-client-5624"/>
+        <value type="string" value="dropbox-client-4938"/>
+        <value type="string" value="dropbox-client-5055"/>
+        <value type="string" value="dropbox-client-4940"/>
+        <value type="string" value="dropbox-client-5445"/>
+        <value type="string" value="dropbox-client-270306"/>
+        <value type="string" value="dropbox-client-4730"/>
+        <value type="string" value="dropbox-client-4772"/>
+        <value type="string" value="dropbox-client-4864"/>
+        <value type="string" value="dropbox-client-4981"/>
+        <value type="string" value="dropbox-client-4756"/>
+        <value type="string" value="dropbox-client-5514"/>
+        <value type="string" value="dropbox-client-5043"/>
+        <value type="string" value="dropbox-client-4858"/>
+        <value type="string" value="dropbox-client-5074"/>
+        <value type="string" value="dropbox-client-6145"/>
+        <value type="string" value="dropbox-client-5141"/>
+        <value type="string" value="dropbox-client-33039"/>
+        <value type="string" value="dropbox-client-4995"/>
+        <value type="string" value="dropbox-client-5011"/>
+        <value type="string" value="dropbox-client-5016"/>
+        <value type="string" value="dropbox-client-5100"/>
+        <value type="string" value="dropbox-client-65508"/>
+        <value type="string" value="dropbox-client-4875"/>
+        <value type="string" value="dropbox-client-6208"/>
+        <value type="string" value="dropbox-client-4979"/>
+        <value type="string" value="dropbox-client-4817"/>
+        <value type="string" value="dropbox-client-4957"/>
+        <value type="string" value="dropbox-client-4893"/>
+        <value type="string" value="dropbox-client-5000"/>
+        <value type="string" value="dropbox-client-5094"/>
+        <value type="string" value="dropbox-client-5131"/>
+        <value type="string" value="dropbox-client-5193"/>
+        <value type="string" value="dropbox-client-4811"/>
+        <value type="string" value="dropbox-client-4872"/>
+        <value type="string" value="dropbox-client-8443"/>
+        <value type="string" value="dropbox-client-5045"/>
+        <value type="string" value="dropbox-client-4566"/>
+        <value type="string" value="dropbox-client-4595"/>
+        <value type="string" value="dropbox-client-4831"/>
+        <value type="string" value="dropbox-client-4888"/>
+        <value type="string" value="dropbox-client-5115"/>
+        <value type="string" value="dropbox-client-4968"/>
+        <value type="string" value="dropbox-client-4666"/>
+        <value type="string" value="dropbox-client-5294"/>
+        <value type="string" value="dropbox-client-4704"/>
+        <value type="string" value="dropbox-client-4975"/>
+        <value type="string" value="dropbox-client-10585"/>
+        <value type="string" value="dropbox-client-4690"/>
+        <value type="string" value="dropbox-client-5807"/>
+        <value type="string" value="dropbox-client-6993"/>
+        <value type="string" value="dropbox-client-4860"/>
+        <value type="string" value="dropbox-client-5057"/>
+        <value type="string" value="dropbox-client-4924"/>
+        <value type="string" value="dropbox-client-4884"/>
+        <value type="string" value="dropbox-client-4787"/>
+        <value type="string" value="dropbox-client-4713"/>
+        <value type="string" value="dropbox-client-6613"/>
+        <value type="string" value="dropbox-client-4659"/>
+        <value type="string" value="dropbox-client-4646"/>
+        <value type="string" value="dropbox-client-29439"/>
+        <value type="string" value="dropbox-client-4978"/>
+        <value type="string" value="dropbox-client-8669"/>
+        <value type="string" value="dropbox-client-4662"/>
+        <value type="string" value="dropbox-client-4697"/>
+        <value type="string" value="dropbox-client-4635"/>
+        <value type="string" value="dropbox-client-4634"/>
+        <value type="string" value="dropbox-client-5879"/>
+        <value type="string" value="dropbox-client-5634"/>
+        <value type="string" value="dropbox-client-4820"/>
+        <value type="string" value="dropbox-client-4867"/>
+        <value type="string" value="dropbox-client-4528"/>
+        <value type="string" value="dropbox-client-4701"/>
+        <value type="string" value="dropbox-client-4861"/>
+        <value type="string" value="dropbox-client-5561"/>
+        <value type="string" value="dropbox-client-7244"/>
+        <value type="string" value="dropbox-client-4999"/>
+        <value type="string" value="dropbox-client-4826"/>
+        <value type="string" value="dropbox-client-4923"/>
+        <value type="string" value="dropbox-client-4915"/>
+        <value type="string" value="dropbox-client-5040"/>
+        <value type="string" value="dropbox-client-5101"/>
+        <value type="string" value="dropbox-client-4847"/>
+        <value type="string" value="dropbox-client-7828"/>
+        <value type="string" value="dropbox-client-4838"/>
+        <value type="string" value="dropbox-client-5199"/>
+        <value type="string" value="dropbox-client-4936"/>
+        <value type="string" value="dropbox-client-4866"/>
+        <value type="string" value="deluge"/>
+        <value type="string" value="dropbox-client-8643"/>
+        <value type="string" value="dropbox-client-5085"/>
+        <value type="string" value="dropbox-client-5025"/>
+        <value type="string" value="dropbox-client-4926"/>
+        <value type="string" value="dropbox-client-4879"/>
+        <value type="string" value="dropbox-client-5993"/>
+        <value type="string" value="dropbox-client-4992"/>
+        <value type="string" value="dropbox-client-5557"/>
+        <value type="string" value="dropbox-client-5151"/>
+        <value type="string" value="dropbox-client-4991"/>
+        <value type="string" value="dropbox-client-4766"/>
+        <value type="string" value="dropbox-client-4682"/>
+        <value type="string" value="dropbox-client-4808"/>
+        <value type="string" value="dropbox-client-53481"/>
+        <value type="string" value="dropbox-client-5229"/>
+        <value type="string" value="dropbox-client-4972"/>
+        <value type="string" value="dropbox-client-4827"/>
+        <value type="string" value="dropbox-client-4818"/>
+        <value type="string" value="dropbox-client-4807"/>
+        <value type="string" value="dropbox-client-4988"/>
+        <value type="string" value="dropbox-client-4758"/>
+        <value type="string" value="dropbox-client-4799"/>
+        <value type="string" value="dropbox-client-4837"/>
+        <value type="string" value="dropbox-client-4749"/>
+        <value type="string" value="dropbox-client-4883"/>
+        <value type="string" value="dropbox-client-5152"/>
+        <value type="string" value="dropbox-client-7833"/>
+        <value type="string" value="dropbox-client-5020"/>
+        <value type="string" value="dropbox-client-4937"/>
+        <value type="string" value="dropbox-client-4761"/>
+        <value type="string" value="dropbox-client-4946"/>
+        <value type="string" value="dropbox-client-4802"/>
+        <value type="string" value="dropbox-client-4786"/>
+        <value type="string" value="dropbox-client-5162"/>
+        <value type="string" value="dropbox-client-4695"/>
+        <value type="string" value="dropbox-client-4813"/>
+        <value type="string" value="dropbox-client-4751"/>
+        <value type="string" value="dropbox-client-4606"/>
+        <value type="string" value="dropbox-client-4783"/>
+        <value type="string" value="dropbox-client-4670"/>
+        <value type="string" value="dropbox-client-6214"/>
+        <value type="string" value="dropbox-client-8267"/>
+        <value type="string" value="dropbox-client-4840"/>
+        <value type="string" value="dropbox-client-4725"/>
+        <value type="string" value="dropbox-client-4560"/>
+        <value type="string" value="dropbox-client-4733"/>
+        <value type="string" value="dropbox-client-5009"/>
+        <value type="string" value="dropbox-client-4613"/>
+        <value type="string" value="dropbox-client-4850"/>
+        <value type="string" value="dropbox-client-4714"/>
+        <value type="string" value="dropbox-client-4781"/>
+        <value type="string" value="dropbox-client-4939"/>
+        <value type="string" value="TelegramDesktop"/>
+        <value type="string" value="dropbox-client-4671"/>
+        <value type="string" value="dropbox-client-4611"/>
+        <value type="string" value="dropbox-client-4711"/>
+        <value type="string" value="dropbox-client-4736"/>
+        <value type="string" value="dropbox-client-4449"/>
+        <value type="string" value="dropbox-client-4445"/>
+        <value type="string" value="dropbox-client-5006"/>
+        <value type="string" value="dropbox-client-114722"/>
+        <value type="string" value="dropbox-client-5428"/>
+        <value type="string" value="un-reboot"/>
+        <value type="string" value="dropbox-client-4877"/>
+        <value type="string" value="dropbox-client-4825"/>
+        <value type="string" value="dropbox-client-5847"/>
+        <value type="string" value="dropbox-client-4732"/>
+        <value type="string" value="dropbox-client-7379"/>
+        <value type="string" value="dropbox-client-5706"/>
+        <value type="string" value="dropbox-client-6627"/>
+        <value type="string" value="dropbox-client-4969"/>
+        <value type="string" value="dropbox-client-4621"/>
+        <value type="string" value="dropbox-client-5149"/>
+        <value type="string" value="dropbox-client-4514"/>
+        <value type="string" value="dropbox-client-5051"/>
+        <value type="string" value="dropbox-client-4796"/>
+        <value type="string" value="dropbox-client-7164"/>
+        <value type="string" value="dropbox-client-4742"/>
+        <value type="string" value="dropbox-client-4747"/>
+        <value type="string" value="dropbox-client-4551"/>
+        <value type="string" value="dropbox-client-4660"/>
+        <value type="string" value="dropbox-client-4535"/>
+        <value type="string" value="dropbox-client-4702"/>
+        <value type="string" value="dropbox-client-4649"/>
+        <value type="string" value="dropbox-client-4544"/>
+        <value type="string" value="dropbox-client-4886"/>
+        <value type="string" value="dropbox-client-5594"/>
+        <value type="string" value="dropbox-client-4698"/>
+        <value type="string" value="dropbox-client-4624"/>
+        <value type="string" value="dropbox-client-4687"/>
+        <value type="string" value="dropbox-client-4500"/>
+        <value type="string" value="dropbox-client-4576"/>
+        <value type="string" value="dropbox-client-4907"/>
+        <value type="string" value="dropbox-client-4522"/>
+        <value type="string" value="dropbox-client-6952"/>
+        <value type="string" value="dropbox-client-4743"/>
+        <value type="string" value="dropbox-client-9508"/>
+        <value type="string" value="dropbox-client-4503"/>
+        <value type="string" value="dropbox-client-4789"/>
+        <value type="string" value="dropbox-client-4641"/>
+        <value type="string" value="dropbox-client-4318"/>
+        <value type="string" value="dropbox-client-4391"/>
+        <value type="string" value="dropbox-client-4759"/>
+        <value type="string" value="dropbox-client-4739"/>
+        <value type="string" value="dropbox-client-194066"/>
+        <value type="string" value="dropbox-client-4720"/>
+        <value type="string" value="dropbox-client-4954"/>
+        <value type="string" value="dropbox-client-4505"/>
+        <value type="string" value="dropbox-client-4700"/>
+        <value type="string" value="dropbox-client-4852"/>
+        <value type="string" value="dropbox-client-6188"/>
+        <value type="string" value="dropbox-client-4542"/>
+        <value type="string" value="dropbox-client-4520"/>
+        <value type="string" value="dropbox-client-4748"/>
+        <value type="string" value="dropbox-client-4780"/>
+        <value type="string" value="dropbox-client-4546"/>
+        <value type="string" value="dropbox-client-4549"/>
+        <value type="string" value="dropbox-client-4710"/>
+        <value type="string" value="dropbox-client-4581"/>
+        <value type="string" value="dropbox-client-4441"/>
+        <value type="string" value="dropbox-client-4446"/>
+        <value type="string" value="dropbox-client-6704"/>
+        <value type="string" value="dropbox-client-4490"/>
+        <value type="string" value="dropbox-client-4548"/>
+        <value type="string" value="dropbox-client-4617"/>
+        <value type="string" value="dropbox-client-4502"/>
+        <value type="string" value="dropbox-client-4779"/>
+        <value type="string" value="dropbox-client-7497"/>
+        <value type="string" value="dropbox-client-4790"/>
+        <value type="string" value="dropbox-client-4447"/>
+        <value type="string" value="dropbox-client-4681"/>
+        <value type="string" value="dropbox-client-4597"/>
+        <value type="string" value="dropbox-client-4652"/>
+        <value type="string" value="dropbox-client-4686"/>
+        <value type="string" value="dropbox-client-4650"/>
+        <value type="string" value="dropbox-client-4451"/>
+        <value type="string" value="dropbox-client-4630"/>
+        <value type="string" value="dropbox-client-4523"/>
+        <value type="string" value="dropbox-client-4579"/>
+        <value type="string" value="dropbox-client-4477"/>
+        <value type="string" value="dropbox-client-4464"/>
+        <value type="string" value="dropbox-client-4426"/>
+        <value type="string" value="dropbox-client-151095"/>
+        <value type="string" value="dropbox-client-4609"/>
+        <value type="string" value="dropbox-client-4644"/>
+        <value type="string" value="dropbox-client-4538"/>
+        <value type="string" value="dropbox-client-4525"/>
+        <value type="string" value="dropbox-client-5073"/>
+        <value type="string" value="dropbox-client-4656"/>
+        <value type="string" value="dropbox-client-6200"/>
+        <value type="string" value="dropbox-client-4462"/>
+        <value type="string" value="dropbox-client-5355"/>
+        <value type="string" value="dropbox-client-4658"/>
+        <value type="string" value="dropbox-client-4510"/>
+        <value type="string" value="dropbox-client-25718"/>
+        <value type="string" value="dropbox-client-4363"/>
+        <value type="string" value="dropbox-client-4341"/>
+        <value type="string" value="dropbox-client-83330"/>
+        <value type="string" value="dropbox-client-4517"/>
+        <value type="string" value="dropbox-client-5698"/>
+        <value type="string" value="YouTube to MP3"/>
+        <value type="string" value="dropbox-client-4541"/>
+        <value type="string" value="dropbox-client-92433"/>
+        <value type="string" value="dropbox-client-4403"/>
+        <value type="string" value="dropbox-client-5318"/>
+        <value type="string" value="dropbox-client-4450"/>
+        <value type="string" value="dropbox-client-4599"/>
+        <value type="string" value="dropbox-client-4683"/>
+        <value type="string" value="dropbox-client-4407"/>
+        <value type="string" value="dropbox-client-4474"/>
+        <value type="string" value="dropbox-client-4552"/>
+        <value type="string" value="dropbox-client-5359"/>
+        <value type="string" value="dropbox-client-4586"/>
+        <value type="string" value="dropbox-client-4379"/>
+        <value type="string" value="dropbox-client-4562"/>
+        <value type="string" value="dropbox-client-4376"/>
+        <value type="string" value="dropbox-client-42457"/>
+        <value type="string" value="dropbox-client-4508"/>
+        <value type="string" value="dropbox-client-4390"/>
+        <value type="string" value="dropbox-client-4638"/>
+        <value type="string" value="chrome_status_icon_1"/>
+        <value type="string" value="dropbox-client-4578"/>
+        <value type="string" value="dropbox-client-4475"/>
+        <value type="string" value="dropbox-client-4395"/>
+        <value type="string" value="dropbox-client-5271"/>
+        <value type="string" value="dropbox-client-4431"/>
+        <value type="string" value="dropbox-client-318923"/>
+        <value type="string" value="dropbox-client-4453"/>
+        <value type="string" value="dropbox-client-4384"/>
+        <value type="string" value="dropbox-client-4393"/>
+        <value type="string" value="dropbox-client-4456"/>
+        <value type="string" value="dropbox-client-4519"/>
+        <value type="string" value="dropbox-client-4406"/>
+        <value type="string" value="dropbox-client-4467"/>
+        <value type="string" value="dropbox-client-11689"/>
+        <value type="string" value="dropbox-client-4481"/>
+        <value type="string" value="dropbox-client-4694"/>
+        <value type="string" value="dropbox-client-4556"/>
+        <value type="string" value="dropbox-client-4439"/>
+        <value type="string" value="dropbox-client-9390"/>
+        <value type="string" value="dropbox-client-4347"/>
+        <value type="string" value="dropbox-client-4303"/>
+        <value type="string" value="dropbox-client-4247"/>
+        <value type="string" value="dropbox-client-6088"/>
+        <value type="string" value="dropbox-client-4483"/>
+        <value type="string" value="dropbox-client-4553"/>
+        <value type="string" value="dropbox-client-4471"/>
+        <value type="string" value="dropbox-client-4530"/>
+        <value type="string" value="dropbox-client-4479"/>
+        <value type="string" value="dropbox-client-4499"/>
+        <value type="string" value="dropbox-client-11784"/>
+        <value type="string" value="dropbox-client-4396"/>
+        <value type="string" value="dropbox-client-4643"/>
+        <value type="string" value="dropbox-client-4330"/>
+        <value type="string" value="dropbox-client-4337"/>
+        <value type="string" value="dropbox-client-4844"/>
+        <value type="string" value="dropbox-client-4994"/>
+        <value type="string" value="dropbox-client-4409"/>
+        <value type="string" value="dropbox-client-4371"/>
+        <value type="string" value="dropbox-client-4614"/>
+        <value type="string" value="dropbox-client-4511"/>
+        <value type="string" value="dropbox-client-4731"/>
+        <value type="string" value="dropbox-client-4498"/>
+        <value type="string" value="dropbox-client-7852"/>
+        <value type="string" value="dropbox-client-4459"/>
+        <value type="string" value="dropbox-client-4603"/>
+        <value type="string" value="dropbox-client-4693"/>
+        <value type="string" value="dropbox-client-6153"/>
+        <value type="string" value="dropbox-client-4706"/>
+        <value type="string" value="dropbox-client-4524"/>
+        <value type="string" value="dropbox-client-4399"/>
+        <value type="string" value="dropbox-client-4440"/>
+        <value type="string" value="dropbox-client-22255"/>
+        <value type="string" value="dropbox-client-4540"/>
+        <value type="string" value="dropbox-client-4365"/>
+        <value type="string" value="dropbox-client-4715"/>
+        <value type="string" value="dropbox-client-4386"/>
+        <value type="string" value="dropbox-client-118521"/>
+        <value type="string" value="dropbox-client-4377"/>
+        <value type="string" value="software-update-available"/>
+        <value type="string" value="flameshot"/>
+        <value type="string" value="dropbox-client-3934"/>
+        <value type="string" value="dropbox-client-4350"/>
+        <value type="string" value="xpad"/>
+        <value type="string" value="blueman"/>
+        <value type="string" value="CopyQ_copyq"/>
+        <value type="string" value="dropbox-client-3850"/>
+        <value type="string" value="nm-applet"/>
+        <value type="string" value="AutoKey"/>
+        <value type="string" value="livepatch"/>
+      </property>
+    </property>
+  </property>
+</channel>

@@ -1,24 +1,41 @@
 # SSH
 
-## Generar clave SSH
+Guía rápida para generar, proteger y registrar claves SSH.
 
-	ssh-keygen -o
-	
-## Permisos clave
+> **Seguridad:** Las claves privadas (`id_rsa`, `id_ed25519`, `.pem`, `.ppk`) **nunca** deben subirse a este repositorio. El archivo de configuración de hosts (`~/.ssh/config`) se documenta en [`../git/config`](../git/config).
 
-	chmod 400 ~/.ssh/id_rsa
+## Generar una clave SSH moderna (Ed25519)
 
-## Guardar claves SSH
+```bash
+ssh-keygen -t ed25519 -C "tu_correo@ejemplo.com"
+```
 
-Activar SSH Agent
+(Alternativa RSA clásica: `ssh-keygen -t rsa -b 4096 -o`)
 
-	eval "$(ssh-agent -s)"
-	
-Agregar clave SSH al agente
-	
-	ssh-add ~/.ssh/id_rsa
+## Permisos recomendados
 
-Agregar a authorized_keys
+```bash
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ed25519   # o ~/.ssh/id_rsa
+chmod 644 ~/.ssh/*.pub ~/.ssh/config ~/.ssh/known_hosts
+```
 
-	cat ~/.ssh/id_rsa.pub | ssh username@remote_host "mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys && chmod -R go= ~/.ssh && cat >> ~/.ssh/authorized_keys"
- 
+## Registrar la clave en `ssh-agent`
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+## Copiar clave pública a un servidor remoto
+
+```bash
+ssh-copy-id -i ~/.ssh/id_ed25519.pub usuario@servidor_remoto
+```
+
+O manualmente:
+
+```bash
+cat ~/.ssh/id_ed25519.pub | ssh usuario@servidor_remoto \
+  "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```

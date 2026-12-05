@@ -63,12 +63,15 @@ Si se encuentra en el directorio de este archivo tambien puede ejecutar el alias
 
 Para instalar los archivos asegurese que exista el directorio `~/.config/nvim` si, no existe crearlo, copiar los archivos de este directorio ahi. 
 
-    mkdir -p /home/ricardo/.config/nvim
+    mkdir -p ~/.config/nvim
 	cp init.vim ~/.config/nvim/init.vim
 	cp -r ./autoload ~/.config/nvim
 	cp -r ./colors ~/.config/nvim
 	cp -r my_snippets ~/.config/nvim
 
+También puede instalar todo automáticamente desde este directorio con:
+
+	make install
 
 Instalar gestor de paquetes
 
@@ -101,10 +104,10 @@ Resaltado de sintaxis instalar el paquete [*.deb](https://github.com/sharkdp/bat
 
 Algunos complementos necesitan que se setee la fuente o que se defina en consola la fuente de Nerd Font, descargar desde [Repositorio Nerd Fonts](https://github.com/ryanoasis/nerd-fonts), sugeridas
 
-- Meslo
+- Hack
 - Source Code Pro
 
-Descomprima los archivos y copie el contenido dentro de  `~/.fonts`
+Descomprima los archivos y copie el contenido dentro de `~/.local/share/fonts` (o `~/.fonts`)
 
 Ejecutar el siguiente comando para actualizar cache de fuentes
 

@@ -1,3 +1,5 @@
+export PATH="$HOME/.npm-global/bin:$PATH"
+export PATH="/usr/bin:$PATH"
 export ZSH="/home/ricardo/.oh-my-zsh"
 
 # Set name of the theme to load. Optionally, if you set this to "random"
@@ -90,5 +92,19 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-export CAPACITOR_ANDROID_STUDIO_PATH="/opt/android-studio/bin/studio.sh"
-export ANDROID_SDK_ROOT="/home/ricardo/Android/Sdk"
+export ANDROID_STUDIO_PATH="$HOME/Android/android-studio/bin/studio.sh"
+export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+
+# Load Angular CLI autocompletion.
+# source <(ng completion script)
+
+# opencode
+export PATH=/home/ricardo/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ricardo/.local/bin:$PATH"

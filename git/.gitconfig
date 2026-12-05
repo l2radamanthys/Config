@@ -3,3 +3,9 @@
 	name = Ricardo D. Quiroga
 [credential]
 	helper = store
+[pull]
+	rebase = false
+[init]
+	defaultBranch = main
+[core]
+	editor = vim

@@ -1,5 +1,9 @@
 # Postman
 
+Instalación del cliente de APIs **Postman** en Ubuntu vía Snap.
+
 ## Instalación
 
-	sudo snap install postman
+```bash
+sudo snap install postman
+```

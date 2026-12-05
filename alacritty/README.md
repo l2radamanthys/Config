@@ -1,25 +1,36 @@
 # Alacritty
 
-## Agregar Repositorio
+Configuración del emulador de terminal acelerado por GPU [Alacritty](https://alacritty.org/) (formato TOML).
 
-	sudo add-apt-repository ppa:aslatter/ppa -y
+## Configuración actual (`alacritty.toml`)
 
-## Instalación
+- **Opacidad de ventana**: `0.9`
+- **Fuente**: `MesloLGL Nerd Font` tamaño `12.0`
+- **Cursor**: `Beam` en modo normal y `Block` en modo Vi
+- **Portapapeles**: copia automática al seleccionar (`selection.save_to_clipboard = true`)
 
-Instalar con el gestor de paquetes de ubuntu
+## Instalación en Ubuntu
 
-	sudo apt-get update
-	sudo apt-get install alacritty
+```bash
+sudo add-apt-repository ppa:aslatter/ppa -y
+sudo apt update
+sudo apt install alacritty
+```
 
-## Instalar Nerd Font
+## Fuente requerida (Nerd Font)
 
-Descargar desde [https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.2.1](https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.2.1)
+Descargar **Meslo Nerd Font** desde [Nerd Fonts Releases](https://github.com/ryanoasis/nerd-fonts/releases) e instalarla en `~/.local/share/fonts/` (o `~/.fonts/`):
 
-> NOTA: Solo es obligatoria Meslo
+```bash
+fc-cache -fv
+```
 
-Instalar en `~/.fonts/`
+## Restaurar o respaldar configuración
 
+```bash
+# Restaurar configuración (copia alacritty.toml a ~/.config/alacritty/alacritty.toml)
+make install
 
-## Cargar configuración
-
-Copiar el archivo de configuración `alacritty.yml` en el directorio `~/.config/alacritty/alacritty.yml`
+# Respaldar configuración actual al repositorio
+make backup
+```

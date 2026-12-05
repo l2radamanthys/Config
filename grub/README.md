@@ -1,47 +1,52 @@
-## Recuperar Grub
+# GRUB — Recuperación y Personalización
 
-Quemar un pendrive booteable con xubuntu 18.04
+Guía para recuperar el gestor de arranque **GRUB** desde un Live USB y personalizarlo con **Grub Customizer** o el tema **Fallout**.
 
-Identificar las particiones que necesitamos, en nuestro caso son correspondiente a `/`, `/home` y `efi`
+## 1. Recuperar GRUB desde Live USB (UEFI)
 
-	sudo fdisk -l #para ver todas las particiones
-	
-Montamos las particiones necesarias
+1. Iniciar desde un USB booteable de Ubuntu / Xubuntu.
+2. Identificar las particiones correspondientes a `/`, `/home` (si está separada) y la partición `EFI`:
 
-	sudo mount /dev/sde1 /mnt  #tengo instalado linux en sde
-	sudo mount /dev/sde2 /mnt/home
-	sudo mount /dev/sda1 /mnt/boot/efi #la particion efi esta en sda1 
+```bash
+sudo fdisk -l
+```
 
-Creamos enlaces a varios elementos que necesitaremos
+3. Montar las particiones (ajustar los nombres de dispositivo `/dev/sdXY` o `/dev/nvme0n1pX` según tu equipo):
 
-	for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done
-	
-Nos damos de alta como root en la partición de sistema recién montada:
+```bash
+sudo mount /dev/nvme0n1p2 /mnt          # partición raíz /
+sudo mount /dev/nvme0n1p1 /mnt/boot/efi # partición EFI
+```
 
-	sudo chroot /mnt
-	
-Una ves logueados como root instalamos grub, para ello seleccionamos el disco donde esta la partición efi en mi caso en sda.
+4. Montar sistemas de archivos virtuales e ingresar con `chroot`:
 
-	grub-install /dev/sda
-	
-Paso siguiente actualizaremos la grub
+```bash
+for i in /dev /dev/pts /proc /sys /run; do sudo mount --bind "$i" "/mnt$i"; done
+sudo chroot /mnt
+```
 
-	update-grub
-	
-Si no dio errores, felicidades recuperamos la grub.
+5. Reinstalar y actualizar GRUB:
 
-## Instalar Grub Grafica
+```bash
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ubuntu
+update-grub
+exit
+```
 
-	sudo apt-get install grub2-splashimages
+## 2. Instalar Grub Customizer
 
+Ver también [`grub-customizer.md`](grub-customizer.md):
 
-### Instalar Grub Manager
+```bash
+sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+sudo apt update
+sudo apt install grub-customizer
+```
 
-	sudo add-apt-repository ppa:danielrichter2007/grub-customizer
-	sudo apt-get update
-	sudo apt-get install grub-customizer
+## 3. Tema visual Fallout para GRUB
 
-### Instalar Fallout Theme
+Ver también [`Install-fallout-custom-grub.md`](Install-fallout-custom-grub.md) (vista previa en `fallout-pipboy.gif`):
 
-	wget -O - https://github.com/shvchk/fallout-grub-theme/raw/master/install.sh | bash
-	
+```bash
+wget -O - https://github.com/shvchk/fallout-grub-theme/raw/master/install.sh | bash
+```

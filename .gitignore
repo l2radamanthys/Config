@@ -1,0 +1,26 @@
+# Archivos temporales y backups de editores
+*.swp
+*.swo
+*~
+*.bak
+.DS_Store
+Thumbs.db
+
+# Cachés y entornos
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+
+# Secretos, credenciales e historiales (nunca versionar)
+*.pem
+*.ppk
+*.key
+*.p12
+.env
+.env.*
+mcp.json
+rclone.conf
+*.dat
+*_history
+user_preferences.json

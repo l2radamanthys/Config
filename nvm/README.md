@@ -1,54 +1,54 @@
-# nvm
+# NVM (Node Version Manager)
 
-## Instalación en ubuntu/linux
+Guía de instalación y gestión de múltiples versiones de **Node.js** con [nvm](https://github.com/nvm-sh/nvm).
 
-### Requisitos previos instalar **curl**
+## Instalación en Ubuntu / Linux
 
-	sudo apt-get update
-	sudo apt-get install curl
+```bash
+sudo apt update
+sudo apt install curl
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+```
 
-### Instalación
+Recargar la shell (o abrir una nueva pestaña). La carga automática de `nvm` ya está incluida en `zsh/.zshrc` y `zsh/.bashrc`:
 
-	curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+```
 
-> NOTA: si al usar el comando nvm obtenemos el siguiente msj `nvm: command not found` reemplazar el archivo .bashrc
+## Versiones de Node instaladas en el equipo
 
-    source ~/.nvm/nvm.sh
+Versiones actualmente presentes en `~/.nvm/versions/node`:
 
-### Instalar yarn
+- `v24.9.0`
+- `v22.19.0` *(activa / LTS por defecto)*
+- `v20.19.5` *(LTS)*
+- `v18.18.0`
+- Versiones legacy mantenidas para proyectos antiguos: `v16.20.2`, `v14.18.1`, `v14.17.6`, `v12.18.0`
 
-	npm install yarn
-	
-## Instalar versiones de node
+### Instalar y configurar alias
 
-	nvm install v8.16.2
-	nvm install v10.17.0
-	nvm install v12.18.0
-	nvm install v14.18.1
-    nvm install v18.18.0
-	
-## Crear alias de las versiones
+```bash
+nvm install 22
+nvm install 20
+nvm install 24
 
-	nvm alias v8 v8.16.2
-	nvm alias v10 v10.17.0
-	nvm alias v12 v12.18.0
-	nvm alias v14 v14.18.1
-    nvm alias v18 v18.18.0
-    nvm alias default v18.18.0
-	
-> el alias **default** es la version que se cargara por defecto
-	
-## Cambiando entre versiones de Node
+nvm alias default 22
+```
 
-	nvm use [alias]
+## Comandos frecuentes
 
-Ejemplo
+```bash
+# Listar versiones instaladas
+nvm ls
 
-	nvm use v14
-	
-> NOTA: la version de node no se mantiene si cambiamos a otra pestaña de la shell hay que invocar nuevamente a `nvm use [alias]`
-	
-## Otros comandos utiles
+# Cambiar de versión en la sesión actual
+nvm use 22
 
-	nvm list
-	
+# Instalar gestores de paquetes globales
+corepack enable        # habilita yarn / pnpm
+npm install -g yarn
+```
+
+> **Nota:** `nvm use <versión>` aplica solo a la pestaña/sesión actual. Para cambiar la versión predeterminada en nuevas terminales usa `nvm alias default <versión>`.

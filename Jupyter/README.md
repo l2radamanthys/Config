@@ -1,10 +1,20 @@
-# Jupyter Notebook Theme
+# Jupyter Notebook & JupyterLab
 
-wyrven-dark Theme para el editor de jupyter Notebook
+Configuración y tema oscuro personalizado **Wyrven Dark** (`custom/custom.css`) para Jupyter Notebook y ajustes de JupyterLab.
 
-### instalación
+## Archivos incluidos
 
-copiar la carpeta `custom` dentro de `~/.jupyter` o solo crear la carpeta vacia y mover el archivo `custom.css`
+- `jupyter_notebook_config.py`: configuración base de Jupyter Notebook.
+- `custom/custom.css`: hoja de estilos **Wyrven Dark**.
+- `lab/`: ajustes de usuario y workspaces de JupyterLab.
+- `Makefile`: automatización de copia.
 
-	$ mkidr ~/.jupyter/custom
-	$ cp custom/custom.css ~/.jupyter/custom/custom.css
+## Restaurar tema y configuración
+
+```bash
+mkdir -p ~/.jupyter/custom
+cp custom/custom.css ~/.jupyter/custom/custom.css
+cp jupyter_notebook_config.py ~/.jupyter/jupyter_notebook_config.py
+```
+
+> Ver también [`../mime-types/`](../mime-types/) para instalar el tipo MIME e ícono de archivos `.ipynb`.
